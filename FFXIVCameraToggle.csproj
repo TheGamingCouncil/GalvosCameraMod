@@ -1,11 +1,12 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Author>TGC Staff</Author>
-    <Name>FFXIV Camera Toggle</Name>
+    <Author>Chance</Author>
+    <Name>Galvo's Camera Mod from Chance</Name>
+    <RepoUrl>https://github.com/TheGamingCouncil/GalvosCameraMod</RepoUrl>
     <Punchline>Tap Right Shift to switch between camera steering and cursor mode.</Punchline>
     <Description>Right Shift toggles camera steering. Right-click works normally in cursor mode. Use /camtoggle to enable or disable the shortcut.</Description>
     <Tags>accessibility;camera;mouse</Tags>
