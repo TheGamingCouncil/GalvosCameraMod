@@ -1,0 +1,13 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Author>TGC Staff</Author>
+    <Name>FFXIV Camera Toggle</Name>
+    <Punchline>Click once to steer and again to return to the cursor.</Punchline>
+    <Description>Turns right mouse hold into a toggle for camera steering. Use /camtoggle to switch between toggle and normal right-click behavior.</Description>
+    <Tags>accessibility;camera;mouse</Tags>
+  </PropertyGroup>
+</Project>
