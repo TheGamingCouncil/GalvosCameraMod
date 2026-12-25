@@ -5,52 +5,40 @@ namespace FFXIVCameraToggle;
 
 internal sealed class CameraButton
 {
-    private bool physicalDown;
-    private bool suppressUntilUp;
-    public bool Latched { get; private set; }
+    private bool shiftWasDown;
+    private bool latched;
+    private bool rightWasHeld;
 
-    public void Apply(ref CursorInputData mouse, bool enabled)
+    public void Apply(ref CursorInputData mouse, bool enabled, bool rightShiftDown)
     {
-        bool down = (mouse.MouseButtonHeldFlags & RBUTTON) != 0;
-        bool pressed = (mouse.MouseButtonPressedFlags & RBUTTON) != 0;
-        bool wasLatched = Latched;
-
+        bool wasLatched = latched;
         if (!enabled)
-        {
-            Latched = false;
-            suppressUntilUp = false;
-        }
-        else if (pressed && !physicalDown)
-        {
-            Latched = !Latched;
-            suppressUntilUp = !Latched;
-        }
+            latched = false;
+        else if (rightShiftDown && !shiftWasDown)
+            latched = !latched;
+        shiftWasDown = rightShiftDown;
 
-        physicalDown = down;
-        if (Latched)
+        // A physical right-button hold can overlap the shortcut. Only send edges
+        // when the combined hold changes, so the game sees one continuous drag.
+        bool held = latched || (mouse.MouseButtonHeldFlags & RBUTTON) != 0;
+        if (latched || wasLatched)
         {
-            mouse.MouseButtonHeldFlags |= RBUTTON;
-            mouse.MouseButtonReleasedFlags &= ~RBUTTON;
-            if (wasLatched)
-                mouse.MouseButtonPressedFlags &= ~RBUTTON;
-        }
-        else if (wasLatched || suppressUntilUp)
-        {
-            // The second press ends the drag. Consume its matching physical release.
-            mouse.MouseButtonHeldFlags &= ~RBUTTON;
             mouse.MouseButtonPressedFlags &= ~RBUTTON;
-            mouse.MouseButtonHeldThrottledFlags &= ~RBUTTON;
             mouse.MouseButtonReleasedFlags &= ~RBUTTON;
-            if (wasLatched)
+            if (held)
+                mouse.MouseButtonHeldFlags |= RBUTTON;
+            if (held && !rightWasHeld)
+                mouse.MouseButtonPressedFlags |= RBUTTON;
+            if (!held && rightWasHeld)
                 mouse.MouseButtonReleasedFlags |= RBUTTON;
-            suppressUntilUp = down;
         }
+        rightWasHeld = held;
     }
 
     public void Reset()
     {
-        Latched = false;
-        physicalDown = false;
-        suppressUntilUp = false;
+        latched = false;
+        shiftWasDown = false;
+        rightWasHeld = false;
     }
 }
